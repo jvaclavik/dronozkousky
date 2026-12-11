@@ -1,0 +1,17 @@
+{
+  "name": "Dronozkoušky – příprava na test A1/A3",
+  "short_name": "Dronozkoušky",
+  "lang": "cs",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f6fb",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
