@@ -1,17 +1,67 @@
 {
+  "id": "./",
   "name": "Dronozkoušky – příprava na test A1/A3",
   "short_name": "Dronozkoušky",
+  "description": "Interaktivní příprava na online test pilota dronu A1/A3 u ÚCL. Funguje i offline.",
   "lang": "cs",
+  "dir": "ltr",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#f4f6fb",
-  "theme_color": "#2563eb",
+  "theme_color": "#f4f6fb",
+  "categories": ["education"],
   "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
     {
       "src": "favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Rychlý trénink",
+      "short_name": "Trénink",
+      "description": "10 otázek vybraných podle toho, co ještě neumíš",
+      "url": "./#/trenink/hrat?mode=smart&n=10",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Test nanečisto",
+      "short_name": "Test",
+      "description": "40 otázek, 60 minut, jako ostrý test",
+      "url": "./#/test",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Kartičky",
+      "url": "./#/karticky",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
     }
   ]
 }

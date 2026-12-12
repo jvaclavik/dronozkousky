@@ -9,6 +9,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { useEffect } from 'react';
+import { PwaToast } from './components/Pwa';
 import { useRoute } from './lib/router';
 import { Cards } from './pages/Cards';
 import { CheatSheet } from './pages/CheatSheet';
@@ -130,6 +131,7 @@ export function App() {
         })}
       </nav>
       <main className="main">{page}</main>
+      <PwaToast />
     </div>
   );
 }

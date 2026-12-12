@@ -6,6 +6,15 @@
       "runtimeExecutable": "yarn",
       "runtimeArgs": ["dev"],
       "port": 5173
+    },
+    {
+      "name": "dronozkousky-preview",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "yarn build && yarn preview --port 4173 --strictPort"
+      ],
+      "port": 4173
     }
   ]
 }

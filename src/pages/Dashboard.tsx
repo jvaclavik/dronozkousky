@@ -14,6 +14,7 @@ import { QUESTIONS, SECTION_COUNT, TOPICS } from '../data';
 import { EXAM_PASS, topicMastery } from '../lib/quiz';
 import { dueCards, learnedIn, nextUnlearned, streak } from '../lib/stats';
 import { useStore, type State } from '../lib/store';
+import { InstallCard } from '../components/Pwa';
 import {
   Bar,
   LEVEL_COLORS,
@@ -154,6 +155,8 @@ export function Dashboard() {
           </div>
         </div>
       </a>
+
+      <InstallCard />
 
       <div className="grid-2">
         <a className="card click quick" href="#/trenink/hrat?mode=smart&n=10">

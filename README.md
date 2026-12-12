@@ -14,8 +14,20 @@ Aplikace poběží na <http://localhost:5173>. Server naslouchá i v místní s�
 Další příkazy:
 
 - `yarn build` – typová kontrola a produkční build do `dist/` (statické soubory, dají se nahrát kamkoli)
-- `yarn preview` – náhled produkčního buildu
+- `yarn preview` – náhled produkčního buildu (včetně offline režimu)
+- `yarn icons` – znovu vygeneruje PNG ikony v `public/icons/` (po změně loga)
 - `yarn typecheck`, `yarn format`
+
+## Offline a instalace (PWA)
+
+Aplikace je PWA. Při první návštěvě si service worker stáhne celou aplikaci (všechny lekce, otázky i kartičky jsou součástí buildu, zhruba 200 kB) a od té doby funguje úplně bez internetu. Dá se nainstalovat na plochu telefonu i do počítače – na Androidu a v Chrome/Edge nabídne přehled tlačítko **Nainstalovat**, na iPhonu je návod (Sdílet → Přidat na plochu).
+
+- Service worker se registruje jen v produkčním buildu, ne v `yarn dev`. Offline režim si vyzkoušíš přes `yarn build && yarn preview`.
+- Prohlížeče povolují service worker jen přes **HTTPS** (nebo na `localhost`). Na mobilu přes adresu „Network“ z `yarn dev` tedy offline režim ani instalace nefungují – aplikaci je potřeba nasadit na HTTPS hosting (Vercel, Netlify, GitHub Pages…). Stačí nahrát obsah `dist/`, cesty jsou relativní, takže funguje i v podadresáři.
+- Po nasazení nové verze si ji aplikace stáhne na pozadí a nabídne **Aktualizovat**. Pokrok i rozdělaný test zůstanou.
+- Na iPhonu má aplikace přidaná na plochu vlastní úložiště, oddělené od Safari – pokrok ze Safari se do ní nepřenese. Na Androidu se pokrok sdílí s Chrome.
+
+Jak to funguje: `scripts/sw-plugin.ts` po buildu projde `dist/`, vezme šablonu `scripts/sw.js`, doplní do ní seznam všech souborů a verzi (hash jejich obsahu) a zapíše `dist/sw.js`. Registraci, nabídku aktualizace a instalace řeší `src/lib/pwa.ts` a `src/components/Pwa.tsx`.
 
 ## Co aplikace umí
 
@@ -26,7 +38,7 @@ Další příkazy:
 - **Pokrok** – připravenost, úspěšnost podle témat, historie testů, aktivita.
 - **Tahák** – všechna čísla a zkratky na jedné stránce, dá se vytisknout.
 
-Pokrok se ukládá jen v prohlížeči (`localStorage`). Funguje na mobilu i na počítači (klávesy 1–4, Enter, šipky) a podporuje tmavý režim.
+Pokrok se ukládá jen v prohlížeči (`localStorage`). Funguje offline, na mobilu i na počítači (klávesy 1–4, Enter, šipky) a podporuje tmavý režim.
 
 ## Obsah
 
