@@ -1,11 +1,11 @@
 import { Check, Layers, RotateCcw, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { Bar, Rich, plural } from '../components/ui';
 import { CARDS, TOPICS, topicById } from '../data';
 import type { Flashcard, TopicId } from '../data/types';
 import { shuffle } from '../lib/quiz';
 import { cardBoxes, dueCards, relativeDue } from '../lib/stats';
 import { getState, rateCard, useStore } from '../lib/store';
-import { Bar, Rich, plural } from '../components/ui';
 
 const SESSION = 20;
 
@@ -105,11 +105,15 @@ export function Cards() {
           <div className="flash-inner">
             <div className="card flash-face">
               {t && <span className="badge">{t.title}</span>}
-              <div className="flash-text">{card.front}</div>
+              <div className="flash-text">
+                <Rich text={card.front} />
+              </div>
               <span className="tiny muted">Klepni pro otočení</span>
             </div>
             <div className="card flash-face flash-back">
-              <span className="small muted">{card.front}</span>
+              <span className="small muted">
+                <Rich text={card.front} />
+              </span>
               <div className="flash-text">
                 <Rich text={card.back} />
               </div>

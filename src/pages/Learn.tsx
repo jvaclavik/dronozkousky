@@ -3,7 +3,7 @@ import { QUESTIONS, SECTION_COUNT, TOPICS } from '../data';
 import { topicMastery } from '../lib/quiz';
 import { learnedIn } from '../lib/stats';
 import { useStore } from '../lib/store';
-import { Bar, TopicIcon, pct } from '../components/ui';
+import { Bar, Rich, TopicIcon, pct } from '../components/ui';
 
 export function Learn() {
   const s = useStore();
@@ -13,8 +13,7 @@ export function Learn() {
       <div className="page-head">
         <h1>Učení</h1>
         <p className="muted">
-          9 témat podle osnovy EASA – stejné oblasti, ze kterých se skládá test
-          ÚCL. Lekce si po přečtení označ jako zvládnuté.
+          <Rich text="9 témat podle osnovy EASA – stejné oblasti, ze kterých se skládá test ÚCL. Lekce si po přečtení označ jako zvládnuté." />
         </p>
       </div>
 
@@ -63,13 +62,17 @@ export function Learn() {
                 <div className="grow stack-sm" style={{ gap: 6 }}>
                   <div>
                     <span className="tiny muted">
-                      {i + 1}. {t.syllabus}
+                      {i + 1}. <Rich text={t.syllabus} link={false} />
                     </span>
                     <div>
-                      <b>{t.title}</b>
+                      <b>
+                        <Rich text={t.title} link={false} />
+                      </b>
                     </div>
                   </div>
-                  <p className="small muted">{t.short}</p>
+                  <p className="small muted">
+                    <Rich text={t.short} link={false} />
+                  </p>
                   <div className="row-wrap">
                     <span className={`badge ${l.done === l.total ? 'ok' : ''}`}>
                       Lekce {l.done}/{l.total}

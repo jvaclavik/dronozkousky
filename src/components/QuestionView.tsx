@@ -1,6 +1,7 @@
 import { Flag } from 'lucide-react';
 import { topicById } from '../data';
 import type { Prepared } from '../lib/quiz';
+import { Rich } from './ui';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 
@@ -27,7 +28,11 @@ export function QuestionView({
     <div className="stack">
       <div className="q-meta">
         {label && <span className="badge blue">{label}</span>}
-        {topic && <span className="badge">{topic.title}</span>}
+        {topic && (
+          <span className="badge">
+            <Rich text={topic.title} />
+          </span>
+        )}
         <span className="grow" />
         {onFlag && (
           <button
@@ -40,7 +45,9 @@ export function QuestionView({
           </button>
         )}
       </div>
-      <div className="q-text">{item.q.q}</div>
+      <div className="q-text">
+        <Rich text={item.q.q} />
+      </div>
       <div className="options" role="radiogroup">
         {item.order.map((orig, i) => {
           let cls = '';
@@ -59,7 +66,9 @@ export function QuestionView({
               aria-checked={orig === selected}
             >
               <span className="letter">{LETTERS[i]}</span>
-              <span>{item.q.a[orig]}</span>
+              <span>
+                <Rich text={item.q.a[orig]} link={false} />
+              </span>
             </button>
           );
         })}

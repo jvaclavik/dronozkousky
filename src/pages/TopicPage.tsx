@@ -7,11 +7,11 @@ import {
   Target,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { Bar, Blocks, LEVEL_COLORS, Rich, TopicIcon } from '../components/ui';
 import { QUESTIONS, TOPICS, topicById } from '../data';
 import { topicMastery } from '../lib/quiz';
 import { go, useQuery } from '../lib/router';
 import { setTopicLearned, toggleLearned, useStore } from '../lib/store';
-import { Bar, Blocks, LEVEL_COLORS, TopicIcon } from '../components/ui';
 
 export function TopicPage({ id }: { id: string }) {
   const s = useStore();
@@ -80,10 +80,14 @@ export function TopicPage({ id }: { id: string }) {
         <TopicIcon topic={topic} size="lg" />
         <div className="grow stack-sm">
           <span className="tiny muted">
-            Téma {idx + 1} z {TOPICS.length} · {topic.syllabus}
+            Téma {idx + 1} z {TOPICS.length} · <Rich text={topic.syllabus} />
           </span>
-          <h1>{topic.title}</h1>
-          <p className="small muted">{topic.short}</p>
+          <h1>
+            <Rich text={topic.title} />
+          </h1>
+          <p className="small muted">
+            <Rich text={topic.short} />
+          </p>
         </div>
       </div>
 
@@ -133,7 +137,9 @@ export function TopicPage({ id }: { id: string }) {
                 <span className={`lesson-num ${learned ? 'done' : ''}`}>
                   {learned ? <Check size={16} strokeWidth={3} /> : i + 1}
                 </span>
-                <b className="grow">{sec.title}</b>
+                <b className="grow">
+                  <Rich text={sec.title} link={false} />
+                </b>
                 {isOpen ? (
                   <ChevronUp size={18} className="muted" />
                 ) : (

@@ -12,6 +12,8 @@ import {
   Trophy,
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
+import { QuestionView, keyToIndex } from '../components/QuestionView';
+import { Bar, Rich, pct } from '../components/ui';
 import { QUESTIONS, TOPICS } from '../data';
 import type { TopicId } from '../data/types';
 import {
@@ -23,8 +25,6 @@ import {
 } from '../lib/quiz';
 import { formatDate, formatDuration } from '../lib/stats';
 import { addExam, recordAnswer, useStore, type ExamRecord } from '../lib/store';
-import { QuestionView, keyToIndex } from '../components/QuestionView';
-import { Bar, pct } from '../components/ui';
 
 const KEY = 'dronozkousky:exam';
 
@@ -106,8 +106,7 @@ function Intro({ onStart }: { onStart: () => void }) {
       <div className="page-head">
         <h1>Test nanečisto</h1>
         <p className="muted">
-          Simulace online testu A1/A3 u ÚCL. Správné odpovědi uvidíš až po
-          odevzdání.
+          <Rich text="Simulace online testu A1/A3 u ÚCL. Správné odpovědi uvidíš až po odevzdání." />
         </p>
       </div>
 
@@ -596,7 +595,7 @@ function Result({
                   />
                 )}
                 <span className="grow small">
-                  <b>{i + 1}.</b> {it.q.q}
+                  <b>{i + 1}.</b> <Rich text={it.q.q} link={false} />
                 </span>
               </button>
               {isOpen ? (
@@ -605,7 +604,9 @@ function Result({
                   {a === null && (
                     <span className="badge bad">Nezodpovězeno</span>
                   )}
-                  <p className="small muted">{it.q.explain}</p>
+                  <p className="small muted">
+                    <Rich text={it.q.explain} />
+                  </p>
                 </div>
               ) : (
                 a !== 0 && (
@@ -613,7 +614,7 @@ function Result({
                     className="small"
                     style={{ marginTop: 6, color: 'var(--ok)' }}
                   >
-                    Správně: {it.q.a[0]}
+                    Správně: <Rich text={it.q.a[0]} />
                   </p>
                 )
               )}

@@ -13,8 +13,10 @@ import {
   TriangleAlert,
   type LucideIcon,
 } from 'lucide-react';
-import { Fragment, type ReactNode } from 'react';
+import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import type { Block, Topic } from '../data/types';
+import { splitTerms, type Piece } from '../lib/terms';
 
 const TOPIC_ICONS: Record<string, LucideIcon> = {
   scale: Scale,
@@ -46,18 +48,129 @@ export function TopicIcon({
   );
 }
 
-/** Jednoduché inline formátování: **tučně**. */
-export function Rich({ text }: { text: string }) {
+function Abbr({ title, children }: { title: string; children: string }) {
+  const ref = useRef<HTMLElement>(null);
+  const touch = useRef(false);
+  const [tip, setTip] = useState<{
+    top: number;
+    left: number | 'auto';
+    right: number | 'auto';
+    above: boolean;
+  } | null>(null);
+
+  useEffect(() => {
+    if (!tip) return;
+    const close = (e: Event) => {
+      if (e.target instanceof Node && ref.current?.contains(e.target)) return;
+      setTip(null);
+    };
+    window.addEventListener('pointerdown', close);
+    window.addEventListener('scroll', close, true);
+    return () => {
+      window.removeEventListener('pointerdown', close);
+      window.removeEventListener('scroll', close, true);
+    };
+  }, [tip]);
+
+  return (
+    <abbr
+      ref={ref}
+      title={title}
+      onPointerDown={(e) => {
+        touch.current = e.pointerType === 'touch';
+      }}
+      onClick={(e) => {
+        if (!touch.current || !ref.current) return;
+        e.preventDefault();
+        e.stopPropagation();
+        setTip((cur) => {
+          if (cur) return null;
+          const r = ref.current!.getBoundingClientRect();
+          const alignEnd = r.left + r.width / 2 > window.innerWidth / 2;
+          const spaceBelow = window.innerHeight - r.bottom;
+          return {
+            top:
+              spaceBelow < 88 && r.top > spaceBelow ? r.top - 8 : r.bottom + 8,
+            left: alignEnd ? 'auto' : Math.max(12, r.left),
+            right: alignEnd
+              ? Math.max(12, window.innerWidth - r.right)
+              : 'auto',
+            above: spaceBelow < 88 && r.top > spaceBelow,
+          };
+        });
+      }}
+    >
+      {children}
+      {tip &&
+        createPortal(
+          <span
+            className="abbr-pop"
+            role="tooltip"
+            style={{
+              top: tip.top,
+              left: tip.left,
+              right: tip.right,
+              transform: tip.above ? 'translateY(-100%)' : undefined,
+            }}
+          >
+            {title}
+          </span>,
+          document.body,
+        )}
+    </abbr>
+  );
+}
+
+function Pieces({ pieces }: { pieces: Piece[] }) {
+  return (
+    <>
+      {pieces.map((p, i) => {
+        if (p.type === 'abbr')
+          return (
+            <Abbr key={i} title={p.title!}>
+              {p.text}
+            </Abbr>
+          );
+        if (p.type === 'link')
+          return (
+            <a
+              key={i}
+              href={p.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {p.text}
+            </a>
+          );
+        return <Fragment key={i}>{p.text}</Fragment>;
+      })}
+    </>
+  );
+}
+
+/** Tučný text, zkratky s původním významem a odkazy na úřední weby. */
+export function Rich({
+  text,
+  link = true,
+}: {
+  text: string;
+  /** Uvnitř odkazu nesaď další odkaz. */
+  link?: boolean;
+}) {
   const parts = text.split(/(\*\*[^*]+\*\*)/g);
   return (
     <>
-      {parts.map((p, i) =>
-        p.startsWith('**') && p.endsWith('**') ? (
-          <strong key={i}>{p.slice(2, -2)}</strong>
+      {parts.map((p, i) => {
+        const bold = p.startsWith('**') && p.endsWith('**');
+        const body = bold ? p.slice(2, -2) : p;
+        const nodes = <Pieces pieces={splitTerms(body, link)} />;
+        return bold ? (
+          <strong key={i}>{nodes}</strong>
         ) : (
-          <Fragment key={i}>{p}</Fragment>
-        ),
-      )}
+          <Fragment key={i}>{nodes}</Fragment>
+        );
+      })}
     </>
   );
 }
@@ -135,7 +248,9 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
                   <thead>
                     <tr>
                       {b.head.map((h, j) => (
-                        <th key={j}>{h}</th>
+                        <th key={j}>
+                          <Rich text={h} />
+                        </th>
                       ))}
                     </tr>
                   </thead>

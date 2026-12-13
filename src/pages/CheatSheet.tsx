@@ -149,13 +149,17 @@ export function CheatSheet() {
       </div>
       {GROUPS.map((g) => (
         <div key={g.title} className="card stack-sm" style={{ padding: 14 }}>
-          <h3>{g.title}</h3>
+          <h3>
+            <Rich text={g.title} />
+          </h3>
           <div className="table-wrap">
             <table className="cheat">
               <tbody>
                 {g.rows.map(([k, v]) => (
                   <tr key={k}>
-                    <td>{k}</td>
+                    <td>
+                      <Rich text={k} />
+                    </td>
                     <td>
                       <Rich text={v} />
                     </td>
@@ -167,8 +171,7 @@ export function CheatSheet() {
         </div>
       ))}
       <p className="tiny muted center">
-        Stav pravidel k prosinci 2026. Před letem vždy zkontroluj DroneMap a web
-        ÚCL.
+        <Rich text="Stav pravidel k prosinci 2026. Před letem vždy zkontroluj DroneMap a web ÚCL." />
       </p>
     </div>
   );

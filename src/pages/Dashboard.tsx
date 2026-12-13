@@ -2,6 +2,7 @@ import {
   ArrowRight,
   BookOpen,
   ChevronRight,
+  ExternalLink,
   Flame,
   GraduationCap,
   Layers,
@@ -12,12 +13,14 @@ import {
 } from 'lucide-react';
 import { QUESTIONS, SECTION_COUNT, TOPICS } from '../data';
 import { EXAM_PASS, topicMastery } from '../lib/quiz';
+import { EXAM_URL } from '../lib/terms';
 import { dueCards, learnedIn, nextUnlearned, streak } from '../lib/stats';
 import { useStore, type State } from '../lib/store';
 import { InstallCard } from '../components/Pwa';
 import {
   Bar,
   LEVEL_COLORS,
+  Rich,
   Ring,
   TopicIcon,
   pct,
@@ -29,6 +32,7 @@ interface Step {
   text: string;
   cta: string;
   href: string;
+  external?: boolean;
 }
 
 function recommend(s: State): Step {
@@ -81,9 +85,10 @@ function recommend(s: State): Step {
     };
   return {
     title: 'Jsi připravený!',
-    text: 'Poslední test jsi dal s rezervou. Udržuj formu krátkým tréninkem nebo kartičkami.',
-    cta: 'Rychlý trénink',
-    href: '#/trenink/hrat?mode=smart&n=10',
+    text: 'Poslední test jsi dal s rezervou. Ostrý test A1/A3 složíš zdarma na portálu ÚCL.',
+    cta: 'Jít na zkoušku',
+    href: EXAM_URL,
+    external: true,
   };
 }
 
@@ -140,7 +145,12 @@ export function Dashboard() {
         </div>
       </div>
 
-      <a className="card click next-step" href={step.href}>
+      <a
+        className="card click next-step"
+        href={step.href}
+        target={step.external ? '_blank' : undefined}
+        rel={step.external ? 'noopener noreferrer' : undefined}
+      >
         <div className="row" style={{ alignItems: 'flex-start' }}>
           <Sparkles size={22} style={{ flex: 'none', marginTop: 2 }} />
           <div className="grow stack-sm">
@@ -148,9 +158,16 @@ export function Dashboard() {
               DOPORUČENÝ DALŠÍ KROK
             </span>
             <h2>{step.title}</h2>
-            <p className="small muted">{step.text}</p>
+            <p className="small muted">
+              <Rich text={step.text} link={false} />
+            </p>
             <span className="btn sm" style={{ alignSelf: 'flex-start' }}>
-              {step.cta} <ArrowRight size={16} />
+              {step.cta}{' '}
+              {step.external ? (
+                <ExternalLink size={16} />
+              ) : (
+                <ArrowRight size={16} />
+              )}
             </span>
           </div>
         </div>
@@ -251,8 +268,10 @@ export function Dashboard() {
       </div>
 
       <p className="tiny muted center" style={{ marginTop: 8 }}>
-        Ostrý test: 40 otázek, 60 minut, úspěch od {pct(EXAM_PASS)} · zdarma na
-        dron.caa.gov.cz
+        Ostrý test: 40 otázek, 60 minut, úspěch od {pct(EXAM_PASS)} · zdarma na{' '}
+        <a href={EXAM_URL} target="_blank" rel="noopener noreferrer">
+          dron.caa.gov.cz
+        </a>
       </p>
     </div>
   );

@@ -7,6 +7,8 @@ import {
   X,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { QuestionView, keyToIndex } from '../components/QuestionView';
+import { Bar, Rich, Ring, plural } from '../components/ui';
 import { QUESTIONS } from '../data';
 import type { TopicId } from '../data/types';
 import {
@@ -18,8 +20,6 @@ import {
 } from '../lib/quiz';
 import { go, useQuery } from '../lib/router';
 import { getState, recordAnswer, toggleFlag, useStore } from '../lib/store';
-import { QuestionView, keyToIndex } from '../components/QuestionView';
-import { Bar, Rich, Ring, plural } from '../components/ui';
 
 function build(query: URLSearchParams): Prepared[] {
   const ids = query.get('ids');
@@ -166,7 +166,11 @@ function QuizRun({ query }: { query: URLSearchParams }) {
               </>
             )}
           </div>
-          {selected !== 0 && <b>{item.q.a[0]}</b>}
+          {selected !== 0 && (
+            <b>
+              <Rich text={item.q.a[0]} />
+            </b>
+          )}
           <p className="small">
             <Rich text={item.q.explain} />
           </p>
@@ -302,17 +306,21 @@ function Summary({
                     style={{ color: 'var(--bad)', flex: 'none', marginTop: 2 }}
                   />
                 )}
-                <b className="grow small">{it.q.q}</b>
+                <b className="grow small">
+                  <Rich text={it.q.q} />
+                </b>
               </div>
               {a !== 0 && a !== null && (
                 <p className="small" style={{ color: 'var(--bad)' }}>
-                  Tvoje odpověď: {it.q.a[a]}
+                  Tvoje odpověď: <Rich text={it.q.a[a]} />
                 </p>
               )}
               <p className="small" style={{ color: 'var(--ok)' }}>
-                Správně: {it.q.a[0]}
+                Správně: <Rich text={it.q.a[0]} />
               </p>
-              <p className="small muted">{it.q.explain}</p>
+              <p className="small muted">
+                <Rich text={it.q.explain} />
+              </p>
             </div>
           );
         })}

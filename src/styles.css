@@ -80,6 +80,29 @@ a {
   color: var(--primary);
 }
 
+abbr[title] {
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+  text-underline-offset: 0.18em;
+  cursor: help;
+}
+
+.abbr-pop {
+  position: fixed;
+  z-index: 60;
+  max-width: min(18rem, calc(100vw - 24px));
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.35;
+  box-shadow: var(--shadow);
+  pointer-events: none;
+}
+
 h1,
 h2,
 h3 {
