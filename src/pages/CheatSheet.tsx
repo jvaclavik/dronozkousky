@@ -1,7 +1,11 @@
 import { Printer } from 'lucide-react';
+import { ClassMap } from '../components/ClassMap';
 import { Rich } from '../components/ui';
+import { GLOSSARY } from '../lib/terms';
 
-const GROUPS: { title: string; rows: [string, string][] }[] = [
+const abbr = (key: string): [string, string] => [key, GLOSSARY[key]];
+
+const GROUPS: { title: string; map?: boolean; rows: [string, string][] }[] = [
   {
     title: 'Čísla, která musíš znát',
     rows: [
@@ -57,18 +61,13 @@ const GROUPS: { title: string; rows: [string, string][] }[] = [
   },
   {
     title: 'Podkategorie',
+    map: true,
     rows: [
-      [
-        'A1',
-        'nad lidmi – C0 (smí přeletět nezúčastněné, ale minimalizovat), C1, starší < 250 g',
-      ],
-      ['A2', 'blízko lidí – C2, 30 m / 5 m, certifikát A2'],
-      ['A3', 'daleko od lidí – C2, C3, C4, starší do 25 kg, 150 m od zástavby'],
       ['Nikdy', 'nad shromážděním osob · shazovat materiál · nebezpečné zboží'],
     ],
   },
   {
-    title: 'Zóny a zkratky',
+    title: 'Zóny',
     rows: [
       [
         'DroneMap',
@@ -86,6 +85,53 @@ const GROUPS: { title: string; rows: [string, string][] }[] = [
       ],
       ['LKR317–319', 'silnice · národní parky a chráněná území · obrana státu'],
       ['LKR320', 'LKP/LKR/LKD/TSA/TRA a NOTAM platí i pro drony'],
+    ],
+  },
+  {
+    title: 'Zkratky',
+    rows: [
+      abbr('EASA'),
+      abbr('ÚCL'),
+      abbr('ŘLP'),
+      abbr('ÚZPLN'),
+      abbr('AMC'),
+      abbr('GM'),
+      abbr('UAS'),
+      abbr('UA'),
+      abbr('MTOM'),
+      abbr('VLOS'),
+      abbr('FPV'),
+      abbr('STS'),
+      abbr('C2 link'),
+      abbr('Remote ID'),
+      abbr('CZE'),
+      abbr('GNSS'),
+      abbr('GPS'),
+      abbr('IMU'),
+      abbr('ESC'),
+      abbr('RTH'),
+      abbr('ATTI'),
+      abbr('P-mode'),
+      abbr('Li-Po'),
+      abbr('Li-ion'),
+      abbr('ToF'),
+      abbr('LKP'),
+      abbr('LKR'),
+      abbr('LKD'),
+      abbr('CTR'),
+      abbr('MCTR'),
+      abbr('ATZ'),
+      abbr('TRA'),
+      abbr('TSA'),
+      abbr('NOTAM'),
+      abbr('HOP'),
+      abbr('SLZ'),
+      abbr('GDPR'),
+      abbr('IMSAFE'),
+      abbr('IZS'),
+      abbr('SPZ'),
+      abbr('EU'),
+      abbr('ČR'),
     ],
   },
   {
@@ -152,6 +198,7 @@ export function CheatSheet() {
           <h3>
             <Rich text={g.title} />
           </h3>
+          {g.map && <ClassMap />}
           <div className="table-wrap">
             <table className="cheat">
               <tbody>

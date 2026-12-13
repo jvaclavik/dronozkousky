@@ -117,41 +117,15 @@ export const TOPICS: Topic[] = [
         blocks: [
           {
             type: 'p',
-            text: 'Otevřená kategorie má tři podkategorie. Rozhoduje hlavně to, **jak blízko lidí** smíš létat.',
+            text: '**C** je štítek na dronu: jak je těžký a co umí. **A** je podkategorie provozu: jak blízko lidí letíš. Nejsou to dvě jména pro totéž a nejdou po sobě jako žebřík (C0 není „A1“, C1 není „A2“).',
           },
+          { type: 'classmap' },
           {
-            type: 'table',
-            head: [
-              '',
-              'A1 – nad lidmi',
-              'A2 – blízko lidí',
-              'A3 – daleko od lidí',
-            ],
-            rows: [
-              [
-                'Drony',
-                '**C0**, C1, starší drony **pod 250 g**',
-                'C2',
-                'C2, C3, C4, starší a soukromě postavené drony do 25 kg',
-              ],
-              [
-                'Lidé',
-                'C0: smíš přeletět nezúčastněné osoby (raději se tomu vyhni). C1: nepřelétávat je.',
-                'min. **30 m** od nezúčastněných osob (**5 m** v režimu nízké rychlosti)',
-                'v prostoru letu nesmí být nezúčastněné osoby',
-              ],
-              [
-                'Zástavba',
-                'bez omezení',
-                'bez omezení',
-                'min. **150 m** od obytných, obchodních, průmyslových a rekreačních oblastí',
-              ],
-              [
-                'Pilot',
-                'C0: přečíst návod. C1: online test A1/A3',
-                'test A1/A3 + certifikát A2',
-                'online test A1/A3',
-              ],
+            type: 'list',
+            items: [
+              '**A1:** C0 smí přeletět nezúčastněné osoby, ale přelet má být co nejkratší. C1 nad ně létat nemá. Od zástavby žádný povinný odstup. Pilot C0 si přečte návod, pilot C1 skládá online test A1/A3.',
+              '**A2:** jen dron **C2**, vodorovně aspoň **30 m** od nezúčastněných osob, v režimu nízké rychlosti **5 m**. Pilot potřebuje test A1/A3 a navíc **certifikát A2**.',
+              '**A3:** v prostoru letu žádné nezúčastněné osoby a aspoň **150 m** od obytných, obchodních, průmyslových a rekreačních oblastí. Stačí online test A1/A3. Sem smí i C0 a C1, když letí daleko od lidí.',
             ],
           },
           {
@@ -159,13 +133,10 @@ export const TOPICS: Topic[] = [
             text: '**Nad shromážděním osob se nesmí létat v žádné podkategorii** – ani s dronem C0. Shromáždění je dav tak hustý, že by lidé nemohli uhnout (koncert, sportovní utkání, demonstrace, trh, pláž v sezóně).',
           },
           {
-            type: 'tip',
-            text: 'S dronem C0 (do 250 g) létáš v podkategorii **A1** – a samozřejmě smíš létat i v podmínkách A3, kde žádní lidé nejsou.',
-          },
-          {
             type: 'key',
             items: [
-              'A1 = nad lidmi (malé drony), A2 = blízko lidí (30 m / 5 m), A3 = daleko od lidí (150 m od zástavby).',
+              'C je dron, A je vzdálenost od lidí.',
+              'C0 a C1: A1 i A3, ne A2. C2: A2 (s certifikátem) i A3. C3 a C4: jen A3.',
               'Nad shromážděním osob nikdy.',
             ],
           },
@@ -426,8 +397,9 @@ export const TOPICS: Topic[] = [
         blocks: [
           {
             type: 'p',
-            text: 'Třídu poznáš podle **štítku na dronu** (např. „C0" v rámečku). Výrobce tím potvrzuje, že dron splňuje technické požadavky nařízení 2019/945.',
+            text: 'Třídu poznáš podle **štítku na dronu** (např. „C0" v rámečku). Výrobce tím potvrzuje, že dron splňuje technické požadavky nařízení 2019/945. Štítek říká, do které podkategorie smíš:',
           },
+          { type: 'classmap' },
           {
             type: 'table',
             head: ['Třída', 'Hmotnost', 'Podkategorie'],

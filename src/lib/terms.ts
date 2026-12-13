@@ -1,7 +1,7 @@
 export const EXAM_URL = 'https://dron.caa.gov.cz/';
 
 /** Původní význam zkratky a český výklad. U českých zkratek je původní význam čeština. */
-const GLOSSARY: Record<string, string> = {
+export const GLOSSARY: Record<string, string> = {
   'Remote ID': 'Remote Identification – dálková identifikace',
   'C2 link': 'Command and Control link – řídicí a povelové spojení',
   'P-mode': 'Positioning mode – polohový režim',

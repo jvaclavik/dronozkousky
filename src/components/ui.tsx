@@ -17,6 +17,7 @@ import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import type { Block, Topic } from '../data/types';
 import { splitTerms, type Piece } from '../lib/terms';
+import { ClassMap } from './ClassMap';
 
 const TOPIC_ICONS: Record<string, LucideIcon> = {
   scale: Scale,
@@ -241,6 +242,8 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
                 </ul>
               </div>
             );
+          case 'classmap':
+            return <ClassMap key={i} />;
           case 'table':
             return (
               <div key={i} className="table-wrap">

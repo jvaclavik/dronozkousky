@@ -804,6 +804,150 @@ strong {
   letter-spacing: 0.04em;
 }
 
+.classmap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.classmap-axis {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-left: calc(4.5rem + 6px);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.classmap-grid {
+  display: grid;
+  grid-template-columns: 4.5rem repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  align-items: stretch;
+}
+
+.classmap-row {
+  display: contents;
+}
+
+.classmap-h,
+.classmap-cell {
+  border-radius: 10px;
+  text-align: center;
+}
+
+.classmap-h {
+  padding: 8px 4px 7px;
+  background: color-mix(
+    in srgb,
+    var(--zone, var(--primary)) 16%,
+    var(--surface)
+  );
+}
+
+.classmap-h b {
+  display: block;
+  font-size: 0.95rem;
+  line-height: 1.1;
+  color: var(--ink, var(--text));
+}
+
+.classmap-h small {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.66rem;
+  font-weight: 650;
+  line-height: 1.25;
+  color: var(--muted);
+}
+
+.classmap-name {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.95rem;
+  line-height: 1.1;
+}
+
+.classmap-name span {
+  margin-top: 2px;
+  font-size: 0.66rem;
+  font-weight: 650;
+  line-height: 1.2;
+  color: var(--muted);
+}
+
+.classmap-cell {
+  min-height: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 4px;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.classmap-cell small {
+  font-size: 0.62rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.classmap-cell.on {
+  background: var(--zone, var(--primary));
+  color: white;
+}
+
+.classmap-cell.off {
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 650;
+}
+
+.classmap-h.a1,
+.classmap-cell.a1 {
+  --zone: #2563eb;
+  --ink: #1d4ed8;
+}
+
+.classmap-h.a2,
+.classmap-cell.a2 {
+  --zone: #d97706;
+  --ink: #b45309;
+}
+
+.classmap-h.a3,
+.classmap-cell.a3 {
+  --zone: #15945a;
+  --ink: #047857;
+}
+
+@media (prefers-color-scheme: dark) {
+  .classmap-h.a1 {
+    --ink: #93c5fd;
+  }
+  .classmap-h.a2 {
+    --ink: #fbbf24;
+  }
+  .classmap-h.a3 {
+    --ink: #6ee7b7;
+  }
+}
+
+.classmap-foot {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
 .table-wrap {
   overflow-x: auto;
   border: 1px solid var(--border);

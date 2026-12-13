@@ -17,7 +17,8 @@ export type Block =
   | { type: 'key'; title?: string; items: string[] }
   | { type: 'tip'; text: string }
   | { type: 'warn'; text: string }
-  | { type: 'table'; head: string[]; rows: string[][] };
+  | { type: 'table'; head: string[]; rows: string[][] }
+  | { type: 'classmap' };
 
 export interface Section {
   id: string;
